@@ -1,0 +1,41 @@
+# site-audit settings (SPEC section 15). Secrets never go here: they live in .env.
+# Change the http and politeness values only if you understand why they are set this way.
+
+http:
+  # {version} is filled in at runtime. Site owners see this line in their server logs,
+  # so it says who we are and how to reach us. Replace every CHANGE_ME with your own details.
+  user_agent: "site-audit/{version} (+https://CHANGE_ME.example/bot; mailto:CHANGE_ME@example.com; CHANGE_ME: your business name, doing a slow one-time check of public pages)"
+  min_delay_seconds: 2.0       # between requests to the same host, plus small jitter
+  connect_timeout: 10
+  read_timeout: 20
+  max_redirects: 8
+  max_body_bytes: 2000000
+
+cache:
+  dir: data/cache
+  ttl_days: 7
+
+input:                         # CSV column names; each can be overridden by a CLI flag
+  url_column: website
+  name_column: name
+  id_column: place_id
+  phone_column: phone
+
+links:
+  max_internal: 25
+  max_external: 10
+
+psi:
+  timeout: 120
+
+scoring:
+  severity_points: {critical: 10, major: 6, minor: 3, info: 0}
+
+summary:
+  max_findings: 3
+  min_confidence: high         # decided at G4 (2026-11-19); contact checks go to "worth checking"
+
+report:
+  business_name: ""
+  sender_name: ""
+  contact_line: ""

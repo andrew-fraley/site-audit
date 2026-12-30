@@ -1,0 +1,4 @@
+Quick website snapshot for Example Accounting LLC (example-accounting.com), checked Nov 18, 2026:
+- Google's PageSpeed Insights scored the mobile version 49/100 on Nov 18, 2026 (check at pagespeed.web.dev; scores vary a few points).
+- The homepage has no mobile viewport tag, so phones show it as a shrunken desktop page.
+Working well: the security certificate is valid, and the site loads over HTTPS.

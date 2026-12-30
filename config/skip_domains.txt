@@ -1,0 +1,12 @@
+# Hosts or TLDs that are not prospects, such as national chains (SPEC 4.5): recorded as skipped_not_target.
+# Edit freely. One entry per line; subdomains match too. A line starting with "."
+# is a TLD. Local entries you do not want in git go in skip_domains.local.txt
+# (git-ignored, same format).
+hrblock.com
+jacksonhewitt.com
+libertytax.com
+loansbyworld.com
+worldacceptance.com
+securityfinance.com
+courtesyfinance.net
+.gov

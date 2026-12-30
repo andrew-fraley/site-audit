@@ -1,0 +1,7 @@
+{
+  "lighthouseResult": {
+    "lighthouseVersion": "99.0.0",
+    "categories": {"performance": {"score": 0.93}, "accessibility": {"score": null}},
+    "audits": {"largest-contentful-paint-renamed": {"numericValue": 1200}}
+  }
+}

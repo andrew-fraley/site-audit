@@ -1,0 +1,18 @@
+# Hosts that are not a business's own website (SPEC 4.5): recorded as
+# not_a_website and never audited. One entry per line; subdomains match too.
+facebook.com
+fb.com
+instagram.com
+linkedin.com
+x.com
+twitter.com
+yelp.com
+yellowpages.com
+mapquest.com
+bbb.org
+manta.com
+nextdoor.com
+thumbtack.com
+angi.com
+linktr.ee
+google.com/maps

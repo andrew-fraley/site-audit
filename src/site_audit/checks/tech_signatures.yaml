@@ -1,0 +1,25 @@
+# Platform and analytics fingerprints for tech.platform and tech.analytics (SPEC 9).
+# Edit freely; no code change needed. Each entry is one of:
+#   "some text"          the lowercase page HTML contains it
+#   "header:name"        the response has this header
+#   "generator:word"     <meta name="generator"> contains this word
+# The first platform with any match wins, so list the specific ones first.
+
+platforms:
+  Shopify: ["cdn.shopify.com", "header:x-shopid", "header:x-shopify-stage"]
+  Wix: ["static.wixstatic.com", "header:x-wix-request-id", "generator:wix.com"]
+  Squarespace: ["static1.squarespace.com", "generator:squarespace", "squarespace-cdn.com"]
+  GoDaddy: ["img1.wsimg.com", "generator:go daddy", "generator:godaddy"]
+  Weebly: ["editmysite.com", "weebly.com/weebly", "generator:weebly"]
+  Webflow: ["data-wf-site", "assets.website-files.com", "website-files.com", "generator:webflow"]
+  Joomla: ["generator:joomla", "/media/jui/", "/components/com_"]
+  Drupal: ["generator:drupal", "drupal-settings-json", "/sites/default/files/", "header:x-drupal-cache"]
+  WordPress: ["/wp-content/", "/wp-includes/", "generator:wordpress"]
+
+analytics:
+  Google Analytics 4: ["googletagmanager.com/gtag/js?id=g-", "gtag('config', 'g-", "gtag(\"config\", \"g-"]
+  Google Tag Manager: ["googletagmanager.com/gtm.js", "googletagmanager.com/ns.html"]
+  Universal Analytics (retired): ["google-analytics.com/analytics.js", "google-analytics.com/ga.js"]
+  Meta Pixel: ["connect.facebook.net/en_us/fbevents.js", "fbq('init'", "fbq(\"init\""]
+  Plausible: ["plausible.io/js"]
+  Matomo: ["matomo.js", "piwik.js"]

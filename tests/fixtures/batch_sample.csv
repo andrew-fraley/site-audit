@@ -1,0 +1,7 @@
+tier,name,website,phone,place_id,opener
+A,Alpha Tax,https://alpha-example.com/,(555) 010-0001,p1,"Hi, ""quoted"" text"
+B,Bravo Books,http://www.bravo-example.com/contact,(555) 010-0002,p2,
+C,No Site Co,,(555) 010-0003,p3,
+B,Alpha Branch,https://www.alpha-example.com/rome?utm_source=g,(555) 010-0004,p4,
+C,Facebook Only,https://facebook.com/fbonly,,p5,
+A,Charlie Care,charlie-example.com,(555) 010-0006,p6,trailing spaces   

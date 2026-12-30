@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if internal %}[Internal] {% endif %}Website snapshot: {{ name }}</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.35 Georgia, "Times New Roman", serif; color: #111; max-width: 7.5in;
+         margin: 0 auto; padding: 0.25in 0; }
+  h1 { font-size: 16pt; margin: 0 0 2pt; }
+  h2 { font-size: 11pt; margin: 12pt 0 4pt; border-bottom: 1px solid #555; padding-bottom: 2pt; }
+  .sub { color: #333; margin: 0 0 8pt; }
+  .score { font-size: 13pt; font-weight: bold; margin: 6pt 0; }
+  .score span { font-weight: normal; font-size: 10pt; }
+  .notice { border: 1px solid #333; padding: 6pt; margin: 6pt 0; }
+  ol, ul { margin: 0; padding-left: 16pt; }
+  li { margin-bottom: 5pt; break-inside: avoid; page-break-inside: avoid; }
+  .why, .check { display: block; font-size: 9pt; color: #333; }
+  .check { font-style: italic; }
+  .details { columns: 2; column-gap: 18pt; font-size: 8.5pt; }
+  .cat { break-inside: avoid; page-break-inside: avoid; margin-bottom: 6pt; }
+  .cat h3 { font-size: 9pt; margin: 0 0 2pt; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 1pt 0; vertical-align: top; border-bottom: 1px dotted #999; }
+  td.result { text-align: right; padding-left: 6pt; white-space: nowrap; }
+  .shot { float: right; width: 1.7in; margin: 0 0 6pt 12pt; border: 1px solid #555; }
+  .shot img { display: block; width: 100%; }
+  .shot figcaption { font-size: 7.5pt; color: #333; padding: 2pt 3pt; }
+  .clear { clear: both; }
+  footer { margin-top: 12pt; padding-top: 4pt; border-top: 1px solid #555; font-size: 8pt;
+           color: #333; }
+  @media print { body { padding: 0; } a { color: #111; text-decoration: none; } }
+</style>
+</head>
+<body>
+<header>
+  {% if screenshot %}
+  <figure class="shot">
+    <img src="{{ screenshot }}" alt="The homepage as Google's mobile test rendered it">
+    <figcaption>Homepage on a phone, as rendered by Google's PageSpeed test{% if screenshot_date %} on {{ screenshot_date }}{% endif %}.</figcaption>
+  </figure>
+  {% endif %}
+  <h1>Website snapshot: {{ name }}</h1>
+  <p class="sub">{{ site }} &middot; checked {{ checked_on }}</p>
+  <p class="score">Overall: {{ score }}{% if coverage %} <span>(coverage {{ coverage }})</span>{% endif %}</p>
+  {% if provisional %}
+  <p class="sub">* Provisional: too few checks could be completed for a reliable score.</p>
+  {% endif %}
+  {% if unread_reason %}
+  <p class="notice">{{ unread_reason[:1]|upper }}{{ unread_reason[1:] }}. The results below are limited to what could be checked from outside.</p>
+  {% endif %}
+</header>
+
+<h2>Key findings</h2>
+{% if top %}
+<ol>
+  {% for item in top %}
+  <li>{{ item.finding }}
+    {% if item.why %}<span class="why">Why it shows up: {{ item.why }}</span>{% endif %}
+    {% if item.verify %}<span class="check">How to check: {{ item.verify }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>Nothing in the automated checks stood out as a high-confidence issue.</p>
+{% endif %}
+
+{% if worth_checking %}
+<h2>Worth checking</h2>
+<ul>
+  {% for item in worth_checking %}
+  <li>{{ item.finding }}
+    {% if item.verify %}<span class="check">How to check: {{ item.verify }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>What's working</h2>
+{% if strengths %}
+<ul>
+  {% for line in strengths %}
+  <li>{{ line }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>We could not confirm any strengths with high confidence in this run.</p>
+{% endif %}
+
+{% if categories %}
+<h2 class="clear">All checks</h2>
+<div class="details">
+  {% for cat in categories %}
+  <div class="cat">
+    <h3>{{ cat.name }}</h3>
+    <table>
+      {% for row in cat.rows %}
+      <tr><td>{{ row.title }}</td><td class="result">{{ row.result }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<footer class="clear">
+  <p>Method: automated checks of public pages, run on {{ checked_on }}. Sites change, and Google PageSpeed scores vary by a few points between runs. {% if categories %}"Not verified" means we could not confirm that item automatically; it is not a problem report. {% endif %}Each finding says how to check it yourself.</p>
+  {% if report.sender_name or report.business_name or report.contact_line %}
+  <p>Prepared by {{ report.sender_name }}{% if report.sender_name and report.business_name %}, {% endif %}{{ report.business_name }}{% if report.contact_line %} &middot; {{ report.contact_line }}{% endif %}</p>
+  {% endif %}
+</footer>
+</body>
+</html>

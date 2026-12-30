@@ -1,0 +1,16 @@
+tier,name,website,phone,place_id,issues
+A,Example Accounting LLC,http://www.example-accounting.com/,(555) 010-0001,pid-01,"computed column, ignored"
+B,Example Accounting Branch,https://example-accounting.com/contact?utm_source=google,(555) 010-0002,pid-02,
+C,No Site Bakery,,(555) 010-0003,pid-03,
+C,Diner On Facebook,https://www.facebook.com/examplediner,,pid-04,
+C,Cafe On Facebook,https://facebook.com/examplecafe,,pid-05,
+B,Big Chain Tax,https://www.hrblock.com/office/1?otppartnerid=1,,pid-06,
+B,Big Chain Tax Two,https://www.hrblock.com/office/2,,pid-07,
+C,County Office,https://tax.examplecounty.gov/,,pid-08,
+C,Email Only Plumbing,info@plumbing-example.com,,pid-09,
+C,Phone Only Roofing,tel:+15550100010,,pid-10,
+C,Maps Link Lawn Care,https://www.google.com/maps/place/example,,pid-11,
+A,Messy Cell Landscaping,"landscaping-example.com); www.other-example.com",,pid-12,
+A,Upper Host Dental,HTTPS://WWW.Dental-Example.COM/Team#staff,,pid-13,
+B,Deep Link Insurance,https://insure-example.net/locations/rome,,,
+C,Localhost Test,http://localhost:8000/,,pid-15,
